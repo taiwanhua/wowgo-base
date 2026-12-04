@@ -62,6 +62,23 @@ test("五支固定組裝入口判為 common:專案不改入口,與底座不同�
   }
 });
 
+test("上傳用途:專案登記判為 project,底座登記、合成入口與前端共用工具判為 common", () => {
+  assert.equal(
+    classifyPath("apps/api/src/project/upload-purposes.ts", "M"),
+    "project",
+  );
+  for (const file of [
+    // 固定合成入口(STRUCT-12):專案不改,與底座不同就是漂移
+    "apps/api/src/storage/upload-rules.ts",
+    "apps/api/src/storage/upload-purpose-registry.ts",
+    "apps/admin/src/lib/base/upload-purpose.ts",
+    "apps/admin/src/lib/base/image-compress.ts",
+    "apps/admin/src/hooks/base/useFileUpload.ts",
+  ]) {
+    assert.equal(classifyPath(file, "A"), "common", file);
+  }
+});
+
 test("realtime / print-agent 判為 common", () => {
   assert.equal(classifyPath("apps/realtime/src/index.ts", "A"), "common");
   assert.equal(classifyPath("apps/print-agent/src/main.ts", "M"), "common");
